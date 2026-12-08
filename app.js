@@ -423,24 +423,36 @@ render();
 initArticleRotation();
 
 function initArticleRotation() {
-  const pool = posts.filter(post => post.title && post.body?.trim().length >= RECOMMENDATION_MIN_LENGTH);
+  const pool = posts.filter(post => post.title && post.body?.trim().length >= RECOMMENDATION_MIN_LENGTH && publicPhotoMedia(post).length);
   if (!pool.length) return;
   const card = document.querySelector('#articleRotation');
   const article = document.querySelector('#rotationArticle');
   const pause = document.querySelector('#rotationPause');
   const next = document.querySelector('#rotationNext');
+  const cover = article.querySelector('.rotation-cover');
+  const title = article.querySelector('.rotation-title');
+  const category = article.querySelector('.rotation-category');
+  cover.addEventListener('error', () => {
+    if (cover.getAttribute('src') !== 'assets/yuanan-ip-character.jpg') cover.src = 'assets/yuanan-ip-character.jpg';
+  });
   let index = seededIndex(String(state.recommendationHour), pool.length);
   let paused = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const showArticle = () => {
+    const post = pool[index];
+    cover.src = publicPhotoMedia(post)[0].src;
+    title.textContent = post.title;
+    category.textContent = post.series || post.category;
+  };
   const showNext = () => {
     index = (index + 1) % pool.length;
-    article.textContent = pool[index].title;
+    showArticle();
   };
   const updatePause = () => {
     pause.title = paused ? '繼續輪播' : '暫停輪播';
     pause.setAttribute('aria-label', pause.title);
     pause.textContent = paused ? '▶' : 'Ⅱ';
   };
-  article.textContent = pool[index].title;
+  showArticle();
   article.addEventListener('click', () => openRecommendedPost(pool[index].id, 'article_rotation'));
   card.hidden = false;
   if (pool.length === 1) {

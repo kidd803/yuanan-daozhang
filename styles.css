@@ -2024,15 +2024,32 @@ button.series-badge:hover {
 }
 
 #rotationArticle {
+  display: grid;
+  gap: 8px;
+  align-items: center;
+  padding: 0;
+  text-align: left;
+  line-height: 1.5;
+}
+
+.rotation-cover {
+  display: block;
+  width: 100%;
+  aspect-ratio: 16 / 9;
+  object-fit: cover;
+  border-radius: 5px;
+  background: var(--soft-gold);
+}
+
+.rotation-copy { display: grid; gap: 3px; min-width: 0; }
+.rotation-category { color: #78602d; font-size: .78rem; font-weight: 700; }
+.rotation-title {
   display: -webkit-box;
   -webkit-box-orient: vertical;
   -webkit-line-clamp: 2;
   overflow: hidden;
-  height: 3em;
-  padding: 0;
-  text-align: left;
-  font-weight: 700;
-  line-height: 1.5;
+  min-height: 3em;
+  overflow-wrap: anywhere;
 }
 
 .course-order-image-link img {
@@ -2793,7 +2810,8 @@ button.series-badge:hover {
     position: static; width: 100%; max-width: none; margin: 12px 0;
     padding: 4px 12px 9px; box-shadow: none;
   }
-  #rotationArticle { height: auto; min-height: 44px; }
+  #rotationArticle { grid-template-columns: minmax(84px, 28%) minmax(0, 1fr); gap: 12px; }
+  .rotation-cover { height: 84px; }
   .layout { grid-template-columns: minmax(0, 1fr); margin-top: 12px; }
   .post-card .excerpt {
     display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 2; overflow: hidden;

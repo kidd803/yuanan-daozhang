@@ -42,7 +42,7 @@
         "inLanguage": "zh-Hant"
       }
     </script>
-    <link rel="stylesheet" href="styles.css?v=20261208-mobile2">
+    <link rel="stylesheet" href="styles.css?v=20261208-photo">
   </head>
   <body>
     <main class="shell">
@@ -206,7 +206,13 @@
           <button type="button" id="rotationPause" aria-label="暫停輪播" title="暫停輪播">Ⅱ</button>
           <button type="button" id="rotationNext" aria-label="下一篇推薦" title="下一篇推薦">›</button>
         </div>
-        <button type="button" id="rotationArticle"></button>
+        <button type="button" id="rotationArticle">
+          <img class="rotation-cover" alt="" decoding="async">
+          <span class="rotation-copy">
+            <span class="rotation-category"></span>
+            <strong class="rotation-title"></strong>
+          </span>
+        </button>
       </aside>
       <button class="mobile-back" type="button">‹ 回文章列表</button>
       <section class="layout">
@@ -288,6 +294,6 @@
     </template>
 
     <script src="data/posts.js?v=20260729-remove-longmen-reels"></script>
-    <script src="app.js?v=20261208-mobile2"></script>
+    <script src="app.js?v=20261208-photo"></script>
   </body>
 </html>
