@@ -2757,3 +2757,57 @@ button.series-badge:hover {
   }
 
 }
+
+.mobile-browse, .mobile-back { display: none; }
+
+@media (max-width: 860px) {
+  .shell { padding: 8px 0 calc(24px + env(safe-area-inset-bottom)); }
+  .masthead { gap: 12px; box-shadow: none; }
+  .brand-lockup { grid-template-columns: 64px minmax(0, 1fr); gap: 12px; }
+  .portrait-frame { width: 64px; }
+  .portrait-frame::after { display: none; }
+  .brand-copy .eyebrow { margin-bottom: 3px; }
+  .lineage { gap: 2px 8px; margin-top: 5px; }
+  .lineage span, .lineage span:nth-child(2) {
+    min-height: 0; padding: 0; border: 0; background: transparent;
+    color: var(--muted); font-size: .8rem; font-weight: 500;
+  }
+  #summary { display: none; }
+  .quick-searches {
+    flex-wrap: nowrap; overflow-x: auto; gap: 6px; margin: 8px 0;
+  }
+  .quick-searches button { flex: none; min-height: 44px; }
+  .mobile-browse {
+    display: grid; grid-template-columns: repeat(4, minmax(0, 1fr));
+    border-bottom: 1px solid var(--line);
+  }
+  .mobile-browse button, .mobile-back {
+    min-height: 44px; padding: 4px; border: 0; background: none;
+    color: var(--green-deep); font-size: .93rem; font-weight: 700;
+  }
+  .mobile-browse [aria-expanded="true"] {
+    background: var(--soft-green); box-shadow: inset 0 -3px var(--green);
+  }
+  .browse-panel:not(.expanded) { display: none; }
+  .course-order.article-rotation {
+    position: static; width: 100%; max-width: none; margin: 12px 0;
+    padding: 4px 12px 9px; box-shadow: none;
+  }
+  #rotationArticle { height: auto; min-height: 44px; }
+  .layout { grid-template-columns: minmax(0, 1fr); margin-top: 12px; }
+  .post-card .excerpt {
+    display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 2; overflow: hidden;
+  }
+  .reader {
+    position: static; max-height: none; overflow: visible;
+    overflow-wrap: anywhere; scroll-margin-top: 60px;
+  }
+  .is-reading-article .shell > :is(.masthead, .quick-searches, .mobile-browse, .browse-panel),
+  .is-reading-article :is(.results, .left-sidebar) { display: none; }
+  .is-reading-article .mobile-back { display: block; }
+  .is-reading-article .floating-search-button {
+    top: auto; bottom: max(12px, env(safe-area-inset-bottom)); transform: none;
+  }
+  .is-reading-article .shell { padding-bottom: 64px; }
+  .field select, .one-pillar-field :is(input, select) { font-size: 16px; min-height: 44px; }
+}

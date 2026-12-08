@@ -42,7 +42,7 @@
         "inLanguage": "zh-Hant"
       }
     </script>
-    <link rel="stylesheet" href="styles.css?v=20261208-search">
+    <link rel="stylesheet" href="styles.css?v=20261208-mobile2">
   </head>
   <body>
     <main class="shell">
@@ -97,7 +97,14 @@
         <button type="button" data-query="紫微斗數">紫微斗數</button>
       </nav>
 
-      <section class="one-pillar-section" aria-labelledby="onePillarTitle">
+      <nav class="mobile-browse" aria-label="文章瀏覽與修心">
+        <button type="button" aria-controls="mobileCategories" aria-expanded="false">主題分類</button>
+        <button type="button" aria-controls="mobileSeries" aria-expanded="false">文章系列</button>
+        <button type="button" aria-controls="mobileGuides" aria-expanded="false">道語導讀</button>
+        <button type="button" aria-controls="mobilePractice" aria-expanded="false">每日修心</button>
+      </nav>
+
+      <section id="mobilePractice" class="one-pillar-section browse-panel" aria-labelledby="onePillarTitle">
         <div class="one-pillar-intro">
           <p class="eyebrow">生肖紫微・一柱論命</p>
           <h2 id="onePillarTitle">每日修心運勢</h2>
@@ -129,7 +136,7 @@
         <div id="onePillarResult" class="one-pillar-result" aria-live="polite" hidden></div>
       </section>
 
-      <section class="pillar-sections" aria-label="圓安道語導讀">
+      <section id="mobileGuides" class="pillar-sections browse-panel" aria-label="圓安道語導讀">
         <div class="pillar-header">
           <p class="eyebrow">主題導讀</p>
           <h2>圓安道語導讀</h2>
@@ -178,14 +185,14 @@
         </div>
       </section>
 
-      <section class="series-section" aria-label="道語系列專題">
+      <section id="mobileSeries" class="series-section browse-panel" aria-label="道語系列專題">
         <div class="series-header">
           <p class="eyebrow">連續研讀</p>
           <h2>道語系列專題</h2>
         </div>
         <nav id="seriesBar" class="series-tabs" aria-label="道語系列專題"></nav>
       </section>
-      <section class="category-section" aria-label="道語主題分類">
+      <section id="mobileCategories" class="category-section browse-panel" aria-label="道語主題分類">
         <div class="category-header">
           <p class="eyebrow">分類瀏覽</p>
           <h2>道語主題分類</h2>
@@ -193,6 +200,15 @@
         <nav id="categoryBar" class="categories" aria-label="道語主題分類"></nav>
       </section>
 
+      <aside id="articleRotation" class="course-order article-rotation" aria-label="文章選讀" hidden>
+        <div class="rotation-head">
+          <strong>文章選讀</strong>
+          <button type="button" id="rotationPause" aria-label="暫停輪播" title="暫停輪播">Ⅱ</button>
+          <button type="button" id="rotationNext" aria-label="下一篇推薦" title="下一篇推薦">›</button>
+        </div>
+        <button type="button" id="rotationArticle"></button>
+      </aside>
+      <button class="mobile-back" type="button">‹ 回文章列表</button>
       <section class="layout">
         <aside class="left-sidebar" aria-label="統計與課程">
           <div class="stats" aria-label="統計"></div>
@@ -250,15 +266,6 @@
       </footer>
     </main>
 
-    <aside id="articleRotation" class="course-order article-rotation" aria-label="文章選讀" hidden>
-      <div class="rotation-head">
-        <strong>文章選讀</strong>
-        <button type="button" id="rotationPause" aria-label="暫停輪播" title="暫停輪播">Ⅱ</button>
-        <button type="button" id="rotationNext" aria-label="下一篇推薦" title="下一篇推薦">›</button>
-      </div>
-      <button type="button" id="rotationArticle"></button>
-    </aside>
-
     <button id="floatingSearchButton" class="floating-search-button" type="button" aria-label="回到搜尋" title="回到搜尋">
       <span class="floating-search-icon" aria-hidden="true"></span>
     </button>
@@ -281,6 +288,6 @@
     </template>
 
     <script src="data/posts.js?v=20260729-remove-longmen-reels"></script>
-    <script src="app.js?v=20261208-search"></script>
+    <script src="app.js?v=20261208-mobile2"></script>
   </body>
 </html>

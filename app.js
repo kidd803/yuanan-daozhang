@@ -459,6 +459,25 @@ function initArticleRotation() {
 }
 
 function bindEvents() {
+  const browseButtons = document.querySelectorAll('.mobile-browse button');
+  for (const button of browseButtons) {
+    button.addEventListener('click', () => {
+      const expand = button.getAttribute('aria-expanded') === 'false';
+      for (const item of browseButtons) {
+        const active = expand && item === button;
+        item.setAttribute('aria-expanded', String(active));
+        document.getElementById(item.getAttribute('aria-controls')).classList.toggle('expanded', active);
+      }
+    });
+  }
+  document.querySelector('.mobile-back').addEventListener('click', () => {
+    const id = state.selectedId;
+    state.selectedId = null;
+    render();
+    const target = postList.querySelector(`[data-post-id="${CSS.escape(id)}"]`) || resultTitle;
+    target.focus({ preventScroll: true });
+    target.scrollIntoView({ block: 'start' });
+  });
   const applyKeyword = () => {
     state.query = searchInput.value.trim();
     state.category = '全部';
