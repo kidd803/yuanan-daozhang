@@ -420,18 +420,66 @@ populateOptions();
 populateOnePillarOptions();
 bindEvents();
 render();
+initArticleRotation();
+
+function initArticleRotation() {
+  const pool = posts.filter(post => post.title && post.body?.trim().length >= RECOMMENDATION_MIN_LENGTH);
+  if (!pool.length) return;
+  const card = document.querySelector('#articleRotation');
+  const article = document.querySelector('#rotationArticle');
+  const pause = document.querySelector('#rotationPause');
+  const next = document.querySelector('#rotationNext');
+  let index = seededIndex(String(state.recommendationHour), pool.length);
+  let paused = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const showNext = () => {
+    index = (index + 1) % pool.length;
+    article.textContent = pool[index].title;
+  };
+  const updatePause = () => {
+    pause.title = paused ? '繼續輪播' : '暫停輪播';
+    pause.setAttribute('aria-label', pause.title);
+    pause.textContent = paused ? '▶' : 'Ⅱ';
+  };
+  article.textContent = pool[index].title;
+  article.addEventListener('click', () => openRecommendedPost(pool[index].id, 'article_rotation'));
+  card.hidden = false;
+  if (pool.length === 1) {
+    next.hidden = pause.hidden = true;
+    return;
+  }
+  updatePause();
+  next.addEventListener('click', showNext);
+  pause.addEventListener('click', () => {
+    paused = !paused;
+    updatePause();
+  });
+  window.setInterval(() => {
+    if (!paused && !document.hidden && card.getClientRects().length && !card.matches(':focus-within, :hover')) showNext();
+  }, 12000);
+}
 
 function bindEvents() {
-  searchInput.addEventListener('input', () => {
+  const applyKeyword = () => {
     state.query = searchInput.value.trim();
     state.category = '全部';
-    state.year = '全部年份';
     state.series = '全部系列';
     state.pillar = '';
     state.visible = PAGE_SIZE;
     state.selectedId = null;
     render();
     scheduleSearchTracking('search_input');
+  };
+  searchInput.addEventListener('input', (event) => {
+    if (!event.isComposing && state.query !== searchInput.value.trim()) applyKeyword();
+  });
+  searchInput.addEventListener('compositionend', () => {
+    if (state.query !== searchInput.value.trim()) applyKeyword();
+  });
+  document.querySelector('#articleSearch').addEventListener('submit', (event) => {
+    event.preventDefault();
+    if (state.query !== searchInput.value.trim()) applyKeyword();
+    resultTitle.focus({ preventScroll: true });
+    resultTitle.scrollIntoView({ block: 'start' });
   });
 
   yearSelect.addEventListener('change', () => {
@@ -439,8 +487,6 @@ function bindEvents() {
     state.category = '全部';
     state.series = '全部系列';
     state.pillar = '';
-    state.query = '';
-    searchInput.value = '';
     state.visible = PAGE_SIZE;
     state.selectedId = null;
     render();
@@ -1551,7 +1597,7 @@ function renderPosts(filtered, selected) {
       : state.category === '全部'
         ? '全部文章'
         : state.category;
-  resultTitle.textContent = currentTitle;
+  resultTitle.textContent = state.query ? `「${state.query}」搜尋結果` : currentTitle;
   resultMeta.textContent = filtered.length
     ? `顯示 ${formatCount(visiblePosts.length)} / ${formatCount(filtered.length)} 篇`
     : '0 篇';
@@ -1559,7 +1605,7 @@ function renderPosts(filtered, selected) {
   if (!filtered.length) {
     const empty = document.createElement('p');
     empty.className = 'empty';
-    empty.textContent = '沒有符合條件的文章';
+    empty.textContent = '沒有符合條件的文章，請試試較短的關鍵字或其他年份。';
     postList.replaceChildren(empty);
     loadMoreButton.hidden = true;
     return;

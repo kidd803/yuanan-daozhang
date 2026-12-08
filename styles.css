@@ -173,6 +173,28 @@ h1 {
   font-weight: 750;
 }
 
+.search-entry {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  gap: 6px;
+}
+
+.search-entry input {
+  min-width: 0;
+  font-size: 16px;
+}
+
+.search-entry button {
+  min-height: 44px;
+  padding: 0 14px;
+  border: 0;
+  border-radius: 8px;
+  background: #f4e1ab;
+  color: var(--green-deep);
+  font-weight: 750;
+  cursor: pointer;
+}
+
 input,
 select {
   width: 100%;
@@ -1968,6 +1990,51 @@ button.series-badge:hover {
   background: #efe2c5;
 }
 
+.course-order.article-rotation {
+  grid-template-columns: minmax(0, 1fr);
+  gap: 0;
+}
+
+.article-rotation[hidden] {
+  display: none;
+}
+
+.rotation-head {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  color: var(--green-deep);
+}
+
+.rotation-head strong {
+  margin-right: auto;
+}
+
+.article-rotation button {
+  cursor: pointer;
+  border: 0;
+  background: transparent;
+  color: var(--green-deep);
+}
+
+.rotation-head button {
+  min-width: 44px;
+  min-height: 44px;
+  font-size: 1.2rem;
+}
+
+#rotationArticle {
+  display: -webkit-box;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 2;
+  overflow: hidden;
+  height: 3em;
+  padding: 0;
+  text-align: left;
+  font-weight: 700;
+  line-height: 1.5;
+}
+
 .course-order-image-link img {
   display: block;
   width: 100%;
@@ -2452,7 +2519,7 @@ button.series-badge:hover {
   }
 
   .search-panel {
-    grid-template-columns: 1fr;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
   }
 
   .pillar-sections {

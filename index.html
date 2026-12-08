@@ -42,7 +42,7 @@
         "inLanguage": "zh-Hant"
       }
     </script>
-    <link rel="stylesheet" href="styles.css?v=20260910-secret-v1">
+    <link rel="stylesheet" href="styles.css?v=20261208-search">
   </head>
   <body>
     <main class="shell">
@@ -62,11 +62,14 @@
             <p id="summary">資料載入中</p>
           </div>
         </div>
-        <div class="search-panel" aria-label="文章篩選">
-          <label class="field search-field">
-            <span>搜尋</span>
-            <input id="searchInput" type="search" placeholder="搜尋道語、分類、系列或日期">
-          </label>
+        <form id="articleSearch" class="search-panel" role="search" aria-label="文章搜尋">
+          <div class="field search-field">
+            <label for="searchInput">關鍵字</label>
+            <div class="search-entry">
+              <input id="searchInput" type="search" enterkeyhint="search" placeholder="搜尋道語、分類、系列或日期">
+              <button type="submit">搜尋</button>
+            </div>
+          </div>
           <label class="field">
             <span>年份</span>
             <select id="yearSelect">
@@ -80,7 +83,7 @@
               <option value="oldest">舊到新</option>
             </select>
           </label>
-        </div>
+        </form>
       </header>
 
       <nav class="quick-searches" aria-label="常用主題">
@@ -233,7 +236,7 @@
         </aside>
         <section class="results" aria-label="文章列表">
           <div class="result-head">
-            <h2 id="resultTitle">全部文章</h2>
+            <h2 id="resultTitle" tabindex="-1">全部文章</h2>
             <p id="resultMeta"></p>
           </div>
           <div id="postList" class="post-list"></div>
@@ -247,21 +250,13 @@
       </footer>
     </main>
 
-    <aside class="course-order" aria-label="圓安道長課程下單">
-      <a class="course-order-image-link" href="https://reurl.cc/GgVRVd" target="_blank" rel="noreferrer">
-        <img src="assets/yuanan-dandao-course.jpg" alt="圓安丹道入門線上試播課">
-      </a>
-      <div class="course-order-copy">
-        <p class="course-order-kicker">圓安道長課程下單</p>
-        <h2>圓安丹道入門線上試播課</h2>
-        <p>9月21日 20:30 開課，9/22、9/23、9/24 續播，每堂約90分鐘。</p>
-        <ul>
-          <li>FB 線上直播</li>
-          <li>體驗價 299元</li>
-          <li>台灣含講義 399元，運費70元</li>
-        </ul>
-        <a class="course-order-button" href="https://reurl.cc/GgVRVd" target="_blank" rel="noreferrer">立即報名下單</a>
+    <aside id="articleRotation" class="course-order article-rotation" aria-label="文章選讀" hidden>
+      <div class="rotation-head">
+        <strong>文章選讀</strong>
+        <button type="button" id="rotationPause" aria-label="暫停輪播" title="暫停輪播">Ⅱ</button>
+        <button type="button" id="rotationNext" aria-label="下一篇推薦" title="下一篇推薦">›</button>
       </div>
+      <button type="button" id="rotationArticle"></button>
     </aside>
 
     <button id="floatingSearchButton" class="floating-search-button" type="button" aria-label="回到搜尋" title="回到搜尋">
@@ -286,6 +281,6 @@
     </template>
 
     <script src="data/posts.js?v=20260729-remove-longmen-reels"></script>
-    <script src="app.js?v=20260910-secret-v1"></script>
+    <script src="app.js?v=20261208-search"></script>
   </body>
 </html>
